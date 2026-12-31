@@ -4,31 +4,40 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Happy Birthday 2027</title>
+<title>Happy Birthday</title>
 
 <style>
 * {
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
   background: #080b16;
   color: white;
+  font-family: Arial, "Noto Sans Khmer", sans-serif;
   text-align: center;
+  overflow-x: hidden;
 }
 
-.hidden {
-  display: none !important;
+#fireworks {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
 }
 
-/* ===== ORIGINAL ENVELOPE ===== */
 #envelopeScreen {
   position: fixed;
   inset: 0;
   z-index: 1000;
-  background: radial-gradient(circle, #25213b, #080b16);
+  background: linear-gradient(135deg, #25213b, #080b16);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -36,369 +45,265 @@ body {
   padding: 20px;
 }
 
+#envelopeScreen h2 {
+  color: #ffd700;
+}
+
 .envelope {
-  font-size: 110px;
-  animation: float 2s infinite ease-in-out;
+  font-size: 100px;
+  cursor: pointer;
+  animation: float 2s infinite;
 }
 
 @keyframes float {
-  0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-15px); }
 }
 
-.open-btn {
-  margin-top: 25px;
-  padding: 14px 35px;
-  border: 1px solid #ffd700;
-  border-radius: 30px;
-  background: #d4a900;
-  color: #111;
-  font-size: 18px;
-  font-weight: bold;
-  cursor: pointer;
+.hidden {
+  display: none !important;
 }
 
-/* ===== ORIGINAL UI ===== */
-header {
-  padding: 55px 15px 25px;
+main {
+  width: 100%;
+  max-width: 700px;
+  margin: auto;
+  padding: 115px 20px 70px;
+  position: relative;
+  z-index: 2;
 }
 
-h1 {
+.main-title {
   color: #ffd700;
-  font-size: clamp(30px, 7vw, 55px);
-  text-shadow: 0 0 18px #d4a900;
+  font-size: clamp(32px, 7vw, 54px);
+  font-weight: bold;
+  text-shadow: 0 0 12px rgba(255,215,0,.65),
+               0 0 25px rgba(255,215,0,.3);
+  line-height: 1.3;
+  margin: 0;
 }
 
 .subtitle {
-  color: #ddd;
-  font-size: 17px;
+  font-size: clamp(18px, 4vw, 26px);
+  line-height: 1.8;
+  margin-top: 25px;
+  color: #eee;
 }
 
-section {
-  padding: 25px 15px;
-  margin: 15px auto;
-  max-width: 850px;
+.date {
+  display: inline-block;
+  color: #ffd700;
+  font-size: 35px;
+  font-weight: bold;
+  margin-top: 30px;
+}
+
+.countdown-section {
+  margin-top: 185px;
+}
+
+.section-title {
+  font-size: 37px;
+  font-weight: bold;
+  margin-bottom: 38px;
 }
 
 .countdown {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 17px;
+  width: 100%;
 }
 
 .time-box {
+  min-height: 153px;
   background: #171c2e;
   border: 1px solid #b99632;
-  border-radius: 12px;
-  padding: 15px;
-  min-width: 75px;
+  border-radius: 23px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.time-box strong {
+  font-size: 48px;
+  color: #ffd700;
 }
 
 .time-box span {
-  display: block;
-  color: #ffd700;
-  font-size: 28px;
-  font-weight: bold;
+  font-size: 22px;
+  color: #c8c8d0;
+  margin-top: 7px;
 }
 
-.time-box small {
-  color: #ccc;
+.gifts-section {
+  margin-top: 150px;
+}
+
+.gold-title {
+  color: #ffd700;
+  font-size: clamp(27px, 5.5vw, 42px);
+  font-weight: bold;
+  margin-bottom: 35px;
+}
+
+.khmer-text {
+  font-size: 23px;
+  line-height: 1.8;
+  margin: 20px 0 25px;
 }
 
 .gifts {
-  display: flex;
-  justify-content: center;
-  gap: 25px;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  align-items: center;
+  max-width: 590px;
+  margin: 20px auto;
 }
 
-.gift-box {
-  font-size: 65px;
+.gift {
+  font-size: clamp(75px, 17vw, 120px);
   cursor: pointer;
-  background: none;
-  border: none;
-  transition: transform 0.25s;
+  transition: transform .25s;
+  user-select: none;
 }
 
-.gift-box:hover {
-  transform: scale(1.2);
+.gift:active {
+  transform: scale(.9);
 }
 
-#luckyResult {
+.gift.opened {
+  opacity: .5;
+  filter: grayscale(1);
+}
+
+.result {
+  min-height: 35px;
+  font-size: 22px;
   color: #ffd700;
-  font-size: 23px;
-  font-weight: bold;
-  margin-top: 25px;
-  min-height: 60px;
-  text-shadow: 0 0 12px #d4a900;
-  visibility: hidden;
+  margin-top: 20px;
+  line-height: 1.7;
 }
 
-.cake-img {
-  width: min(85%, 380px);
-  height: auto;
-  object-fit: contain;
-  margin-top: 10px;
+.section {
+  margin-top: 110px;
 }
 
-.qr-img {
+.cake-image {
   width: 220px;
   max-width: 80%;
-  background: white;
-  padding: 10px;
-  border-radius: 12px;
+  border-radius: 15px;
+  margin: 20px auto;
 }
 
 textarea {
   width: 100%;
-  max-width: 500px;
-  min-height: 100px;
-  padding: 12px;
-  border-radius: 10px;
-  border: 1px solid #d4a900;
-  background: #171c2e;
+  min-height: 120px;
+  padding: 15px;
   color: white;
-  font-size: 16px;
+  background: #171c2e;
+  border: 1px solid #b99632;
+  border-radius: 13px;
+  font-size: 17px;
+  resize: vertical;
 }
 
-.action-btn {
-  display: block;
-  margin: 15px auto;
-  padding: 12px 30px;
+button {
+  background: #ffd700;
+  color: #080b16;
   border: none;
-  border-radius: 25px;
-  background: #d4a900;
-  color: #111;
-  font-weight: bold;
+  border-radius: 12px;
+  padding: 13px 22px;
   font-size: 16px;
+  font-weight: bold;
+  margin-top: 15px;
   cursor: pointer;
 }
 
-#wishResult {
-  color: #ffd700;
-  min-height: 24px;
+.qr-image {
+  width: 200px;
+  max-width: 75%;
+  background: white;
+  padding: 8px;
+  border-radius: 12px;
+  margin: 15px auto;
 }
 
-.inbox-button {
+.form-link {
+  display: inline-block;
+  padding: 14px 22px;
+  border: 1px solid #b99632;
+  border-radius: 12px;
+  color: #ffd700;
+  margin-top: 15px;
+  text-decoration: none;
+}
+
+#inboxButton {
   position: fixed;
-  right: 20px;
-  bottom: 20px;
-  z-index: 999;
-  width: 60px;
-  height: 60px;
+  right: 38px;
+  bottom: 38px;
+  width: 105px;
+  height: 105px;
   border-radius: 50%;
   background: #ffd700;
-  color: #111;
+  color: white;
+  z-index: 999;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 30px;
+  font-size: 55px;
   text-decoration: none;
-  box-shadow: 0 0 18px #ffd700;
-  transition: transform 0.2s;
-}
-
-.inbox-button:hover {
-  transform: scale(1.12);
+  box-shadow: 0 0 25px rgba(255,215,0,.65);
 }
 
 footer {
-  padding: 30px 10px;
-  color: #888;
-}
-
-/* ===== FIREWORKS CANVAS ===== */
-#fireworks {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 5;
-}
-
-/* ===== NEW SURPRISE STAGE ===== */
-#surpriseStage {
-  display: none;
-  position: relative;
-  z-index: 10;
-  min-height: 100vh;
-  padding: 22px 14px;
-  color: white;
-  background: rgba(8, 11, 22, 0.82);
-}
-
-#surpriseStage.active {
-  display: block;
-}
-
-.surprise-header {
-  max-width: 1000px;
-  margin: 0 auto 20px;
-}
-
-.surprise-header h1 {
-  color: #ffd700;
-  font-size: clamp(30px, 7vw, 52px);
-  text-shadow: 0 0 18px #d4a900;
-  margin: 12px 0;
-}
-
-.surprise-subtitle {
-  color: #eee;
-  font-size: 17px;
-}
-
-.surprise-date {
-  display: inline-block;
-  color: #ffd700;
-  border: 1px solid #b99632;
-  border-radius: 30px;
-  padding: 9px 25px;
-  margin: 10px;
-  font-weight: bold;
-  background: #171c2e;
-}
-
-.surprise-banner {
-  max-width: 850px;
-  margin: 18px auto;
-  padding: 15px;
-  text-align: center;
-  border: 2px solid #ffd700;
-  border-radius: 20px;
-  background: linear-gradient(135deg, #25213b, #080b16);
-  box-shadow: 0 0 20px #d4a90055;
-}
-
-.surprise-banner h2 {
-  color: #ffd700;
-  margin: 5px;
-}
-
-.surprise-grid {
-  max-width: 1050px;
-  margin: auto;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 15px;
-  text-align: center;
-}
-
-.surprise-card {
-  background: #171c2e;
-  border: 1px solid #b99632;
-  border-radius: 18px;
-  padding: 18px;
-  box-shadow: 0 0 12px #d4a90022;
-}
-
-.surprise-card h2 {
-  color: #ffd700;
-  font-size: 21px;
-  margin-top: 5px;
-}
-
-.surprise-card p {
-  line-height: 1.6;
-}
-
-.surprise-btn {
-  background: linear-gradient(135deg, #ffd700, #d4a900);
-  color: #080b16;
-  border: none;
-  border-radius: 30px;
-  padding: 12px 22px;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-  margin: 8px;
-}
-
-.surprise-btn:disabled {
-  opacity: .5;
-  cursor: not-allowed;
-}
-
-.surprise-gift-row {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin: 20px 0;
-}
-
-.surprise-gift {
-  font-size: 55px;
-  background: #080b16;
-  border: 1px solid #b99632;
-  border-radius: 15px;
-  padding: 12px;
-  cursor: pointer;
-}
-
-.surprise-gift:disabled {
-  opacity: .6;
-  cursor: not-allowed;
-}
-
-.surprise-cake {
-  width: 100%;
-  max-width: 260px;
-  max-height: 190px;
-  object-fit: contain;
-}
-
-.surprise-qr {
-  width: 125px;
-  height: 125px;
-  object-fit: contain;
-  background: white;
-  padding: 5px;
-  border-radius: 8px;
-}
-
-.star-game-area {
-  min-height: 140px;
-  border: 1px solid #ffd700;
-  border-radius: 15px;
-  background: #080b16;
-  padding: 12px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.game-star {
-  font-size: 30px;
-  cursor: pointer;
-  padding: 8px;
-  border: none;
-  background: transparent;
-}
-
-.surprise-footer {
-  text-align: center;
-  color: #ffd700;
-  font-size: 25px;
-  margin: 30px 0 10px;
-}
-
-.surprise-footer small {
-  display: block;
+  margin-top: 100px;
   color: #aaa;
-  font-size: 13px;
-  margin-top: 12px;
+  padding-bottom: 30px;
 }
 
-@media(max-width: 650px) {
-  .surprise-grid {
-    grid-template-columns: 1fr;
+@media (max-width: 500px) {
+  main {
+    padding-top: 135px;
   }
 
-  .surprise-card {
-    padding: 15px;
+  .countdown-section {
+    margin-top: 180px;
+  }
+
+  .countdown {
+    gap: 9px;
+  }
+
+  .time-box {
+    min-height: 120px;
+    border-radius: 19px;
+  }
+
+  .time-box strong {
+    font-size: 38px;
+  }
+
+  .time-box span {
+    font-size: 16px;
+  }
+
+  .gifts-section {
+    margin-top: 145px;
+  }
+
+  .khmer-text {
+    font-size: 20px;
+  }
+
+  #inboxButton {
+    width: 78px;
+    height: 78px;
+    right: 22px;
+    bottom: 22px;
+    font-size: 42px;
   }
 }
 </style>
@@ -406,330 +311,161 @@ footer {
 
 <body>
 
-<!-- ===== ORIGINAL ENVELOPE ===== -->
-<div id="envelopeScreen">
-  <div class="envelope">💌</div>
-
-  <h2 style="color:#ffd700;">
-    មានសំបុត្រពិសេសមួយសម្រាប់អ្នក!
-  </h2>
-
-  <p>ចុចប៊ូតុងខាងក្រោមដើម្បីបើកសំបុត្រ</p>
-
-  <button class="open-btn" onclick="openEnvelope()">
-    បើកសំបុត្រ 💌
-  </button>
-</div>
-
-<!-- ===== MUSIC ===== -->
-<audio id="birthdayMusic" src="music.mp3" loop preload="auto"></audio>
-
-<!-- ===== FIREWORKS ===== -->
 <canvas id="fireworks"></canvas>
 
-<!-- ===== ORIGINAL WEBSITE ===== -->
-<main id="originalUI">
+<audio id="birthdayMusic" src="music.mp3" loop preload="auto"></audio>
 
-<header>
-  <h1>HAPPY BIRTHDAY 🎂</h1>
+<div id="envelopeScreen">
+  <div class="envelope" onclick="openEnvelope()">💌</div>
+  <h2>Happy Birthday</h2>
+  <p>ចុចលើសំបុត្រដើម្បីបើក ❤️</p>
+</div>
+
+<main>
+
+  <h1 class="main-title">HAPPY BIRTHDAY 🎂</h1>
 
   <p class="subtitle">
-    🎉 រីករាយថ្ងៃកំណើត និងសួស្តីឆ្នាំថ្មី 2027 🎉
+    🎉 រីករាយថ្ងៃកំណើត និងសួស្តីឆ្នាំ 2028 🎉
   </p>
 
-  <h2 style="color:#ffd700;">01 • 01 • 2027</h2>
-</header>
+  <div class="date">01 · 01 · 2028</div>
 
-<!-- COUNTDOWN -->
-<section>
-  <h2>⏳ COUNTDOWN</h2>
+  <section class="countdown-section">
+    <h2 class="section-title">⌛ COUNTDOWN</h2>
 
-  <div class="countdown">
-    <div class="time-box">
-      <span id="days">0</span>
-      <small>Days</small>
+    <div class="countdown">
+      <div class="time-box">
+        <strong id="days">0</strong>
+        <span>Days</span>
+      </div>
+
+      <div class="time-box">
+        <strong id="hours">00</strong>
+        <span>Hours</span>
+      </div>
+
+      <div class="time-box">
+        <strong id="minutes">00</strong>
+        <span>Minutes</span>
+      </div>
+
+      <div class="time-box">
+        <strong id="seconds">00</strong>
+        <span>Seconds</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="gifts-section">
+    <h2 class="gold-title">
+      🎁 NEW YEAR LUCKY GIFTS 🎁
+    </h2>
+
+    <p class="khmer-text">
+      ចាប់ប្រអប់កាដូ ដើម្បីមើលសំណាងឆ្នាំ 2028!
+    </p>
+
+    <div class="gifts">
+      <div class="gift" onclick="openGift(0,this)">🎁</div>
+      <div class="gift" onclick="openGift(1,this)">🎁</div>
+      <div class="gift" onclick="openGift(2,this)">🎁</div>
     </div>
 
-    <div class="time-box">
-      <span id="hours">0</span>
-      <small>Hours</small>
-    </div>
+    <div class="result" id="luckyResult"></div>
+  </section>
 
-    <div class="time-box">
-      <span id="minutes">0</span>
-      <small>Minutes</small>
-    </div>
+  <section class="section">
+    <h2 class="gold-title">🎂 BIRTHDAY CAKE 🎂</h2>
 
-    <div class="time-box">
-      <span id="seconds">0</span>
-      <small>Seconds</small>
-    </div>
-  </div>
-</section>
+    <img src="cake.png" class="cake-image" alt="Birthday Cake">
 
-<!-- ORIGINAL LUCKY GIFTS -->
-<section>
-  <h2 style="color:#ffd700;">
-    🎁 NEW YEAR LUCKY GIFTS 🎁
-  </h2>
+    <p class="khmer-text">
+      សូមឲ្យឆ្នាំថ្មីនេះពោរពេញដោយសំណាង និងភាពជោគជ័យ!
+    </p>
 
-  <p>ចុចប្រអប់កាដូ ដើម្បីមើលសំណាងឆ្នាំថ្មី 2027!</p>
+    <button onclick="launchFireworks()">
+      🎆 Celebrate!
+    </button>
+  </section>
 
-  <div class="gifts">
-    <button class="gift-box" onclick="openLuckyGift(this)">🎁</button>
-    <button class="gift-box" onclick="openLuckyGift(this)">🎁</button>
-    <button class="gift-box" onclick="openLuckyGift(this)">🎁</button>
-  </div>
+  <section class="section">
+    <h2 class="gold-title">💌 BIRTHDAY WISH</h2>
 
-  <p id="luckyResult" aria-live="polite"></p>
+    <p class="khmer-text">
+      សរសេរពាក្យជូនពររបស់អ្នកនៅទីនេះ
+    </p>
 
-  <small style="color:#aaa;">
-    ចុចកាដូម្ដងទៀត ដើម្បីមើលសំណាងផ្សេងទៀត!
-  </small>
-</section>
+    <textarea id="wishText"
+      placeholder="Write your wish here..."></textarea>
 
-<!-- ORIGINAL CAKE -->
-<section>
-  <h2 style="color:#ffd700;">🎂 BIRTHDAY CAKE</h2>
+    <button onclick="sendWish()">Send Wish ❤️</button>
 
-  <img class="cake-img" src="cake.png" alt="Birthday Cake">
+    <p class="result" id="wishResult"></p>
+  </section>
 
-  <p>
-    សូមឱ្យថ្ងៃពិសេសនេះពោរពេញដោយសុភមង្គល ❤️
-  </p>
-</section>
+  <section class="section">
+    <h2 class="gold-title">📷 QR CODE</h2>
 
-<!-- ORIGINAL BIRTHDAY WISH -->
-<section>
-  <h2 style="color:#ffd700;">💛 BIRTHDAY WISH</h2>
+    <img src="qr.png" class="qr-image" alt="QR Code">
 
-  <textarea
-    id="wish"
-    placeholder="សរសេរពាក្យជូនពរនៅទីនេះ..."
-  ></textarea>
+    <p class="khmer-text">
+      ស្កេន QR Code ដើម្បីកាត់បន្ថយភាពក្រីក្ររបស់ខ្ញុំ ❤️
+    </p>
+  </section>
 
-  <button class="action-btn" onclick="showWish()">
-    ផ្ញើពាក្យជូនពរ 💌
-  </button>
+  <section class="section">
+    <h2 class="gold-title">📝 BIRTHDAY MEMORIES</h2>
 
-  <p id="wishResult" aria-live="polite"></p>
-</section>
+    <p class="khmer-text">
+      សូមចែករំលែកពាក្យជូនពររបស់អ្នក!
+    </p>
 
-<!-- ORIGINAL QR CODE -->
-<section>
-  <h2 style="color:#ffd700;">💝 SUPPORT / QR CODE</h2>
+    <a class="form-link"
+       href="https://forms.gle/Tfj6yXAd1orqVQyh7"
+       target="_blank"
+       rel="noopener">
+       Open Birthday Form ↗
+    </a>
+  </section>
 
-  <img class="qr-img" src="qr.png" alt="QR Code">
-
-  <p>ស្កេន QR Code ដើម្បីកាត់បន្ថយភាពក្រីក្ររបស់ខ្ញុំ ❤️</p>
-</section>
-
-<!-- ORIGINAL GOOGLE FORM -->
-<section>
-  <h2 style="color:#ffd700;">💌 SEND ME A MESSAGE</h2>
-
-  <p>មានអ្វីចង់ប្រាប់ខ្ញុំទេ? ❤️</p>
-
-  <p>
-    ចុចប៊ូតុងខាងក្រោម ដើម្បីសរសេរសារ និងផ្ញើមកខ្ញុំ។
-  </p>
-
-  <a
-    href="https://forms.gle/Tfj6yXAd1orqVQyh7"
-    target="_blank"
-    rel="noopener noreferrer"
-    class="action-btn"
-    style="display:inline-block;text-decoration:none;"
-  >
-    ផ្ញើសារ 💌
-  </a>
-</section>
-
-<footer>
-  <p>© 2027 • HAPPY BIRTHDAY 🎉</p>
-</footer>
+  <footer>
+    © 2028 Happy Birthday
+  </footer>
 
 </main>
 
-<!-- ===== NEW BIRTHDAY SURPRISE STAGE ===== -->
-<div id="surpriseStage">
-
-  <header class="surprise-header">
-    <h1>🎉 HAPPY BIRTHDAY 🎂</h1>
-
-    <p class="surprise-subtitle">
-      🎊 រីករាយថ្ងៃកំណើត និងសួស្តីឆ្នាំថ្មី 2027 🎊
-    </p>
-
-    <div class="surprise-date">
-      01 • 01 • 2027
-    </div>
-  </header>
-
-  <div class="surprise-banner">
-    <h2>🎁 Birthday Surprise Stage 🎁</h2>
-    <p>ថ្ងៃពិសេសរបស់អ្នកបានមកដល់ហើយ!</p>
-  </div>
-
-  <div class="surprise-grid">
-
-    <!-- LUCKY GIFTS -->
-    <div class="surprise-card">
-      <h2>🎁 LUCKY GIFTS</h2>
-
-      <p>ជ្រើសរើសប្រអប់កាដូ ដើម្បីទទួលសំណាង!</p>
-
-      <div class="surprise-gift-row">
-        <button class="surprise-gift"
-          onclick="openSurpriseGift(0)">🎁</button>
-
-        <button class="surprise-gift"
-          onclick="openSurpriseGift(1)">🎁</button>
-
-        <button class="surprise-gift"
-          onclick="openSurpriseGift(2)">🎁</button>
-      </div>
-
-      <p id="surpriseGiftResult" aria-live="polite">
-        ⭐ សំណាងល្អ! 🍀
-      </p>
-    </div>
-
-    <!-- BIRTHDAY CAKE -->
-    <div class="surprise-card">
-      <h2>🎂 BIRTHDAY CAKE</h2>
-
-      <img
-        src="cake.png"
-        class="surprise-cake"
-        alt="Birthday Cake"
-      >
-
-      <p id="candleText">
-        🕯️ ទៀនកំពុងភ្លឺ ✨
-      </p>
-
-      <button class="surprise-btn" onclick="blowCandles()">
-        🕯️ ផ្លុំទៀន
-      </button>
-    </div>
-
-    <!-- MINI GAME -->
-    <div class="surprise-card">
-      <h2>⭐ MINI GAME</h2>
-
-      <p>
-        ចុចផ្កាយឲ្យបានច្រើនក្នុងរយៈពេល 15 វិនាទី!
-      </p>
-
-      <h3>
-        ពិន្ទុ៖ <span id="starScore">0</span>
-      </h3>
-
-      <h3>
-        ពេលវេលា៖ <span id="starTime">15</span>s
-      </h3>
-
-      <div class="star-game-area" id="starArea">
-        ⭐ ចាប់ផ្ដើមលេង ⭐
-      </div>
-
-      <button
-        class="surprise-btn"
-        id="startGameBtn"
-        onclick="startStarGame()"
-      >
-        ចាប់ផ្ដើមលេង
-      </button>
-    </div>
-
-    <!-- BIRTHDAY MEMORIES -->
-    <div class="surprise-card">
-      <h2>💌 BIRTHDAY MEMORIES</h2>
-
-      <p>
-        សរសេរពាក្យជូនពររបស់អ្នកទុកជាអនុស្សាវរីយ៍ ❤️
-      </p>
-
-      <button
-        class="surprise-btn"
-        onclick="openBirthdayForm()"
-      >
-        ✍️ សរសេរពាក្យជូនពរ
-      </button>
-    </div>
-
-    <!-- QR CODE -->
-    <div class="surprise-card">
-      <h2>❤️ SUPPORT / QR CODE</h2>
-
-      <img
-        src="qr.png"
-        class="surprise-qr"
-        alt="QR Code"
-      >
-
-      <p>
-        ស្កេន QR Code ដើម្បីគាំទ្រ ❤️
-      </p>
-    </div>
-
-  </div>
-
-  <footer class="surprise-footer">
-    ♡ Happy New Year 2027 ♡
-
-    <small>
-      © 2027 • HAPPY BIRTHDAY 🎉
-    </small>
-  </footer>
-
-</div>
-
-<!-- ===== PRIVATE INBOX SHORTCUT ===== -->
-<a
-  class="inbox-button"
-  href="https://docs.google.com/spreadsheets/d/1I1PvCgzTVb6wHSb_kCsf6MnjUPvgwK1jESDTZGmcCfo/edit"
-  target="_blank"
-  rel="noopener noreferrer"
-  title="Open Birthday Messages"
-  aria-label="Open Birthday Messages"
->📩</a>
+<a id="inboxButton"
+   href="https://docs.google.com/spreadsheets/d/1I1PvCgzTVb6wHSb_kCsf6MnjUPvgwK1jESDTZGmcCfo/edit?usp=drivesdk"
+   target="_blank"
+   rel="noopener"
+   title="Inbox">📩</a>
 
 <script>
 
-/* ===== OPEN ENVELOPE AND PLAY MUSIC ===== */
+/* Envelope */
 function openEnvelope() {
-  const screen = document.getElementById("envelopeScreen");
+  document.getElementById("envelopeScreen")
+    .classList.add("hidden");
+
   const music = document.getElementById("birthdayMusic");
 
-  music.volume = 1;
-
-  music.play()
-    .then(function() {
-      screen.classList.add("hidden");
-    })
-    .catch(function() {
-      screen.classList.add("hidden");
-    });
+  music.play().catch(() => {
+    console.log("Music playback requires interaction.");
+  });
 }
 
-/* ===== COUNTDOWN ===== */
-const birthdayTarget = new Date(
-  "2027-01-01T00:00:00+07:00"
-).getTime();
+/* Countdown */
+const birthdayTarget =
+  new Date("2028-01-01T00:00:00+07:00").getTime();
 
 function updateCountdown() {
   const distance = birthdayTarget - Date.now();
 
   if (distance <= 0) {
-    const countdown = document.querySelector(".countdown");
-
-    if (countdown) {
-      countdown.innerHTML =
-        "<h2>🎉 រីករាយថ្ងៃកំណើត! 🎂</h2>";
-    }
-
+    ["days","hours","minutes","seconds"].forEach(id => {
+      document.getElementById(id).textContent = "00";
+    });
     return;
   }
 
@@ -737,230 +473,62 @@ function updateCountdown() {
     Math.floor(distance / 86400000);
 
   document.getElementById("hours").textContent =
-    Math.floor((distance % 86400000) / 3600000);
+    String(Math.floor(distance / 3600000) % 24).padStart(2,"0");
 
   document.getElementById("minutes").textContent =
-    Math.floor((distance % 3600000) / 60000);
+    String(Math.floor(distance / 60000) % 60).padStart(2,"0");
 
   document.getElementById("seconds").textContent =
-    Math.floor((distance % 60000) / 1000);
+    String(Math.floor(distance / 1000) % 60).padStart(2,"0");
 }
 
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
-/* ===== AUTOMATIC MIDNIGHT SWITCH ===== */
-function checkSurpriseTime() {
-  if (Date.now() >= birthdayTarget) {
-    document.getElementById("originalUI").style.display = "none";
-
-    document.getElementById("envelopeScreen")
-      .classList.add("hidden");
-
-    document.getElementById("surpriseStage")
-      .classList.add("active");
-  }
-}
-
-checkSurpriseTime();
-setInterval(checkSurpriseTime, 1000);
-
-/* ===== ORIGINAL BIRTHDAY WISH ===== */
-function showWish() {
-  const wish = document.getElementById("wish").value.trim();
-  const result = document.getElementById("wishResult");
-
-  if (!wish) {
-    alert("សូមសរសេរពាក្យជូនពរជាមុន!");
-    return;
-  }
-
-  result.textContent =
-    "❤️ អរគុណដែលបានជូនពរ! សូមឱ្យអ្នកមានសុភមង្គលដែរ!";
-
-  document.getElementById("wish").value = "";
-}
-
-/* ===== ORIGINAL LUCKY GIFTS ===== */
+/* Lucky Gifts */
 const luckyMessages = [
-  "🍀 សំណាងល្អ! ឆ្នាំថ្មីនាំមកនូវរឿងល្អៗ!",
-  "😎 ដូចឆ្នាំមុន! តែឆ្នាំនេះអាចមានរឿងថ្មី!",
-  "😂 ស៊យបន្តិច! តែសំណាងអាចកំពុងរង់ចាំ!",
-  "💰 ឆ្នាំនេះអាចមានឱកាសថ្មីៗ!",
   "💔 គេបោក😂🫵",
   "💸 ដាច់លុយរាល់ខែ",
   "🤡 ឆ្នាំថ្មីហើយនៅនឹកគេម្នាក់ឯងដល់កាល",
   "🌚 ចុចកាដូនេះហើយគេមកវិញអត់",
-  "💵 ឆ្នាំថ្មីមានលុយចាយពេញៗដៃ!",
   "💩 ស៊យគ្រប់ពេល",
-  "❤️ ស្នេហា និងមិត្តភាពពោរពេញដោយភាពរីករាយ!",
-  "🌟 ឆ្នាំនេះជាឆ្នាំនៃការចាប់ផ្តើមថ្មី!",
-  "🎮 លេងហ្គេមសំណាងល្អ តែការសិក្សាកុំភ្លេច!",
-  "🔥 ឆ្នាំថ្មីចាប់ផ្តើមដោយថាមពលល្អ!",
-  "🤣 សំណាងអ្នកកំពុងលាក់ខ្លួន!",
-  "👑 ឆ្នាំថ្មី មានគោលដៅថ្មី!"
+  "🍀 សំណាងល្អក្នុងឆ្នាំថ្មី!",
+  "⭐ សំណាងល្អ! 🍀"
 ];
 
-let previousLuckyIndex = -1;
+let openedGifts = [false, false, false];
 
-function openLuckyGift(button) {
-  let randomIndex;
+function openGift(index, element) {
+  if (openedGifts[index]) return;
 
-  do {
-    randomIndex = Math.floor(
-      Math.random() * luckyMessages.length
-    );
-  } while (
-    randomIndex === previousLuckyIndex &&
-    luckyMessages.length > 1
-  );
+  openedGifts[index] = true;
 
-  previousLuckyIndex = randomIndex;
+  const message =
+    luckyMessages[Math.floor(Math.random() * luckyMessages.length)];
 
-  const result = document.getElementById("luckyResult");
+  document.getElementById("luckyResult").textContent = message;
 
-  result.textContent = luckyMessages[randomIndex];
-  result.style.visibility = "visible";
-
-  button.style.transform = "scale(1.25)";
-
-  setTimeout(function() {
-    button.style.transform = "scale(1)";
-  }, 250);
+  element.classList.add("opened");
+  element.textContent = "✨";
 }
 
-/* ===== NEW SURPRISE GIFTS: EACH ONE OPENS ONCE ===== */
-const surpriseGiftMessages = [
-  "🎉 អ្នកទទួលបានសំណាងល្អ! សូមឲ្យឆ្នាំថ្មីជោគជ័យ!",
-  "🍀 សូមឲ្យមានសុខភាពល្អ និងសុភមង្គល!",
-  "👑 ឆ្នាំថ្មី គោលដៅថ្មី និងឱកាសថ្មី!"
-];
+/* Birthday Wish */
+function sendWish() {
+  const input = document.getElementById("wishText");
+  const result = document.getElementById("wishResult");
 
-const openedSurpriseGifts = [false, false, false];
-
-function openSurpriseGift(index) {
-  if (openedSurpriseGifts[index]) return;
-
-  openedSurpriseGifts[index] = true;
-
-  const buttons = document.querySelectorAll(".surprise-gift");
-
-  buttons[index].textContent = "🎊";
-  buttons[index].disabled = true;
-
-  document.getElementById("surpriseGiftResult").textContent =
-    surpriseGiftMessages[index];
-}
-
-/* ===== BLOW CANDLES ===== */
-let candlesBlown = false;
-
-function blowCandles() {
-  if (candlesBlown) return;
-
-  candlesBlown = true;
-
-  document.getElementById("candleText").textContent =
-    "🎉 ទៀនត្រូវបានផ្លុំរួចហើយ! រីករាយថ្ងៃកំណើត!";
-
-  const button = document.querySelector(
-    "#surpriseStage .surprise-btn"
-  );
-
-  if (button) {
-    button.textContent = "🎂 រួចរាល់!";
-    button.disabled = true;
+  if (!input.value.trim()) {
+    result.textContent = "សូមសរសេរពាក្យជូនពរជាមុនសិន ❤️";
+    return;
   }
+
+  result.textContent = "❤️ អរគុណសម្រាប់ពាក្យជូនពររបស់អ្នក!";
+  input.value = "";
 }
 
-/* ===== BIRTHDAY FORM ===== */
-function openBirthdayForm() {
-  window.open(
-    "https://forms.gle/Tfj6yXAd1orqVQyh7",
-    "_blank",
-    "noopener"
-  );
-}
-
-/* ===== MINI GAME: CATCH THE STARS ===== */
-let starScore = 0;
-let starSeconds = 15;
-let gameRunning = false;
-let gameTimer = null;
-
-function startStarGame() {
-  if (gameRunning) return;
-
-  starScore = 0;
-  starSeconds = 15;
-  gameRunning = true;
-
-  document.getElementById("starScore").textContent = starScore;
-  document.getElementById("starTime").textContent = starSeconds;
-  document.getElementById("startGameBtn").disabled = true;
-
-  createStars();
-
-  gameTimer = setInterval(function() {
-    starSeconds--;
-
-    document.getElementById("starTime").textContent =
-      starSeconds;
-
-    if (starSeconds <= 0) {
-      clearInterval(gameTimer);
-      gameRunning = false;
-
-      document.getElementById("starArea").innerHTML =
-        "🏆 អ្នកទទួលបាន " + starScore + " ពិន្ទុ!";
-
-      document.getElementById("startGameBtn").disabled = false;
-      document.getElementById("startGameBtn").textContent =
-        "លេងម្ដងទៀត";
-    }
-  }, 1000);
-}
-
-function createStars() {
-  const area = document.getElementById("starArea");
-  area.innerHTML = "";
-
-  for (let i = 0; i < 6; i++) {
-    const star = document.createElement("button");
-
-    star.textContent = "⭐";
-    star.className = "game-star";
-    star.type = "button";
-    star.setAttribute("aria-label", "ចាប់ផ្កាយ");
-
-    star.onclick = function() {
-      if (!gameRunning) return;
-
-      starScore++;
-
-      document.getElementById("starScore").textContent =
-        starScore;
-
-      star.textContent = "✨";
-      star.disabled = true;
-
-      setTimeout(function() {
-        if (gameRunning) {
-          star.textContent = "⭐";
-          star.disabled = false;
-        }
-      }, 250);
-    };
-
-    area.appendChild(star);
-  }
-}
-
-/* ===== FIREWORKS ===== */
+/* Fireworks */
 const canvas = document.getElementById("fireworks");
 const ctx = canvas.getContext("2d");
-
-let particles = [];
 
 function resizeCanvas() {
   canvas.width = window.innerWidth;
@@ -970,55 +538,69 @@ function resizeCanvas() {
 resizeCanvas();
 window.addEventListener("resize", resizeCanvas);
 
-function createFirework() {
-  const x = Math.random() * canvas.width;
-  const y = Math.random() * canvas.height * 0.6;
+let particles = [];
 
-  for (let i = 0; i < 35; i++) {
+function createFirework(x, y) {
+  const colors = ["#ffd700", "#ffffff", "#ff4545", "#ffad33"];
+  const color = colors[Math.floor(Math.random() * colors.length)];
+
+  for (let i = 0; i < 55; i++) {
     const angle = Math.random() * Math.PI * 2;
-    const speed = Math.random() * 3 + 1;
+    const speed = Math.random() * 4 + 1;
 
     particles.push({
-      x: x,
-      y: y,
+      x, y,
       vx: Math.cos(angle) * speed,
       vy: Math.sin(angle) * speed,
-      life: 50,
-      color: ["#ffd700", "#ff5555", "#55ccff"][
-        Math.floor(Math.random() * 3)
-      ]
+      life: 70,
+      color
     });
+  }
+}
+
+function launchFireworks() {
+  for (let i = 0; i < 5; i++) {
+    createFirework(
+      Math.random() * canvas.width,
+      Math.random() * canvas.height * .6
+    );
   }
 }
 
 function animateFireworks() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-  particles.forEach(function(p) {
+  particles.forEach(p => {
     p.x += p.vx;
     p.y += p.vy;
+    p.vy += .025;
     p.life--;
 
-    ctx.globalAlpha = Math.max(0, p.life / 50);
+    ctx.globalAlpha = Math.max(0, p.life / 70);
     ctx.fillStyle = p.color;
     ctx.beginPath();
     ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
     ctx.fill();
   });
 
-  particles = particles.filter(function(p) {
-    return p.life > 0;
-  });
-
+  particles = particles.filter(p => p.life > 0);
   ctx.globalAlpha = 1;
+
   requestAnimationFrame(animateFireworks);
 }
 
-setInterval(createFirework, 1500);
 animateFireworks();
+
+setInterval(() => {
+  if (Math.random() > .5) {
+    createFirework(
+      Math.random() * canvas.width,
+      Math.random() * canvas.height * .5
+    );
+  }
+}, 2500);
 
 </script>
 
 </body>
-  </html>
-  
+</html>
